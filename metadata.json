@@ -1,0 +1,6 @@
+{
+  "name": "OverPulse",
+  "description": "Free-to-play fantasy cricket, over-by-over micro-predictions, and AI tactical duels.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
