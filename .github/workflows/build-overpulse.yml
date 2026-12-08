@@ -50,6 +50,10 @@ jobs:
             -keyalg RSA -keysize 2048 -validity 10000
         working-directory: ${{ env.PROJECT_DIR }}
 
+      - name: Print Android debug SHA-1 fingerprint
+        run: keytool -list -v -keystore debug.keystore -storepass android -alias androiddebugkey | grep -E 'SHA1:|SHA-1:'
+        working-directory: ${{ env.PROJECT_DIR }}
+
       - name: Build debug APK
         run: ./gradlew assembleDebug --no-daemon
         working-directory: ${{ env.PROJECT_DIR }}
