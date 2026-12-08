@@ -36,9 +36,12 @@ jobs:
           echo "PROJECT_DIR=$(dirname "$WRAPPER")" >> "$GITHUB_ENV"
           chmod +x "$WRAPPER"
 
-      - name: Verify registered Android OAuth signing key
+      - name: Restore registered Android OAuth signing key
+        env:
+          OVERPULSE_KEYSTORE_BASE64: ${{ secrets.OVERPULSE_KEYSTORE_BASE64 }}
         run: |
-          test -f debug.keystore
+          test -n "$OVERPULSE_KEYSTORE_BASE64"
+          printf '%s' "$OVERPULSE_KEYSTORE_BASE64" | base64 --decode > debug.keystore
           keytool -list -v -keystore debug.keystore -storepass android -alias androiddebugkey | grep -E 'SHA1:|SHA-1:'
         working-directory: ${{ env.PROJECT_DIR }}
 
