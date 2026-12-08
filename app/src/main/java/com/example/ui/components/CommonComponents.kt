@@ -39,6 +39,7 @@ import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.SmartToy
+import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.rounded.AccountBalanceWallet
 import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.Bolt
@@ -171,7 +172,8 @@ fun OverPulseTopBar(
     isAdminUnlocked: Boolean,
     onCoinClick: () -> Unit,
     onAdminClick: () -> Unit,
-    onActivityClick: () -> Unit
+    onActivityClick: () -> Unit,
+    onProfileClick: () -> Unit
 ) {
     Surface(
         color = CardSlate.copy(alpha = 0.96f),
@@ -299,6 +301,10 @@ fun OverPulseTopBar(
                                 maxLines = 1
                             )
                         }
+                    }
+
+                    IconButton(onClick = onProfileClick, modifier = Modifier.size(38.dp)) {
+                        Icon(Icons.Outlined.Person, contentDescription = "Profile", tint = ElectricCyan, modifier = Modifier.size(21.dp))
                     }
 
                     // Notifications Bell
