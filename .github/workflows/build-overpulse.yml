@@ -36,23 +36,14 @@ jobs:
           echo "PROJECT_DIR=$(dirname "$WRAPPER")" >> "$GITHUB_ENV"
           chmod +x "$WRAPPER"
 
+      - name: Verify registered Android OAuth signing key
+        run: |
+          test -f debug.keystore
+          keytool -list -v -keystore debug.keystore -storepass android -alias androiddebugkey | grep -E 'SHA1:|SHA-1:'
+        working-directory: ${{ env.PROJECT_DIR }}
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-
-      - name: Generate Android debug keystore
-        run: |
-          keytool -genkeypair -v \
-            -keystore debug.keystore \
-            -storepass android \
-            -alias androiddebugkey \
-            -keypass android \
-            -dname "CN=Android Debug,O=Android,C=US" \
-            -keyalg RSA -keysize 2048 -validity 10000
-        working-directory: ${{ env.PROJECT_DIR }}
-
-      - name: Print Android debug SHA-1 fingerprint
-        run: keytool -list -v -keystore debug.keystore -storepass android -alias androiddebugkey | grep -E 'SHA1:|SHA-1:'
-        working-directory: ${{ env.PROJECT_DIR }}
 
       - name: Build debug APK
         run: ./gradlew assembleDebug --no-daemon
