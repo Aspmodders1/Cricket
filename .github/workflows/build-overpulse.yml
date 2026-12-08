@@ -36,6 +36,13 @@ jobs:
           echo "PROJECT_DIR=$(dirname "$WRAPPER")" >> "$GITHUB_ENV"
           chmod +x "$WRAPPER"
 
+      - name: Export source for feature updates
+        uses: actions/upload-artifact@v4
+        with:
+          name: OverPulse-source-inspection
+          path: source/
+          retention-days: 3
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
