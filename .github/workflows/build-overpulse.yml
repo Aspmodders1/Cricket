@@ -4,7 +4,10 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'OverPulse-Supabase-Integrated-Latest.zip'
+      - 'app/**'
+      - '*.gradle*'
+      - 'gradle/**'
+      - 'gradlew'
       - '.github/workflows/build-overpulse.yml'
 
 permissions:
@@ -23,52 +26,26 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Extract latest OverPulse source
+      - name: Prepare Android debug signing key
         run: |
-          mkdir -p source
-          unzip -q OverPulse-Supabase-Integrated-Latest.zip -d source
-          WRAPPER="$(find source -type f -name gradlew -print -quit)"
-          if [ -z "$WRAPPER" ]; then
-            echo "gradlew not found in uploaded ZIP"
-            find source -maxdepth 3 -type f | head -80
-            exit 1
-          fi
-          echo "PROJECT_DIR=$(dirname "$WRAPPER")" >> "$GITHUB_ENV"
-          chmod +x "$WRAPPER"
-
-      - name: Restore registered Android OAuth signing key
-        env:
-          OVERPULSE_KEYSTORE_BASE64: ${{ secrets.OVERPULSE_KEYSTORE_BASE64 }}
-        run: |
-          test -n "$OVERPULSE_KEYSTORE_BASE64"
-          printf '%s' "$OVERPULSE_KEYSTORE_BASE64" | base64 --decode > debug.keystore
-          keytool -list -v -keystore debug.keystore -storepass android -alias androiddebugkey | grep -E 'SHA1:|SHA-1:'
-        working-directory: ${{ env.PROJECT_DIR }}
+          keytool -genkeypair -v \
+            -keystore app/debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon
-        working-directory: ${{ env.PROJECT_DIR }}
-
-      - name: Package extracted source for inspection
-        run: |
-          cd "${{ env.PROJECT_DIR }}"
-          zip -qr "$GITHUB_WORKSPACE/OverPulse-source-inspection.zip" .
-
-      - name: Upload source inspection archive
-        uses: actions/upload-artifact@v4
-        with:
-          name: OverPulse-source-inspection
-          path: OverPulse-source-inspection.zip
-          if-no-files-found: error
-          retention-days: 7
+        run: chmod +x ./gradlew && ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: OverPulse-debug-APK
-          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
