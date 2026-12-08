@@ -24,6 +24,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
@@ -41,6 +44,7 @@ import com.example.ui.screens.AdminPanelModal
 import com.example.ui.screens.AiDuelScreen
 import com.example.ui.screens.MatchesScreen
 import com.example.ui.screens.PredictScreen
+import com.example.ui.screens.ProfileDialog
 import com.example.ui.screens.RewardedAdModal
 import com.example.ui.screens.TeamBuilderModal
 import com.example.ui.screens.WalletScreen
@@ -70,6 +74,7 @@ class MainActivity : ComponentActivity() {
 fun OverPulseApp(viewModel: OverPulseViewModel = viewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val hasLiveMatch = state.matches.any { it.status == MatchStatus.LIVE }
+    var showProfile by remember { mutableStateOf(false) }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
@@ -88,7 +93,8 @@ fun OverPulseApp(viewModel: OverPulseViewModel = viewModel()) {
                             }
                         },
                         onAdminClick = viewModel::openAdminEntry,
-                        onActivityClick = viewModel::openActivityModal
+                        onActivityClick = viewModel::openActivityModal,
+                        onProfileClick = { showProfile = true }
                     )
                     if (state.adminConfig.announcementEnabled) {
                         Surface(
@@ -216,6 +222,8 @@ fun OverPulseApp(viewModel: OverPulseViewModel = viewModel()) {
                 )
             }
         }
+
+        if (showProfile) ProfileDialog(onDismiss = { showProfile = false })
 
         // 11-Player Team Builder Modal
         val builderMatchId = state.teamBuilderMatchId
