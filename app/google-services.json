@@ -1,0 +1,31 @@
+{
+  "project_info": {
+    "project_number": "162943076485",
+    "project_id": "overpulse-8f381",
+    "storage_bucket": "overpulse-8f381.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:162943076485:android:2204f4e85cb994576d01ec",
+        "android_client_info": {
+          "package_name": "com.aistudio.overpulse.kxtmvr"
+        }
+      },
+      "api_key": [
+        { "current_key": "AIzaSyAOgfYb3P92m16yNn07C1RujYVlJt4boos" }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "162943076485-v5fhr91qophm87ta4ttjv17kk327l0ke.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
